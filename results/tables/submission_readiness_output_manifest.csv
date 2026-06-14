@@ -14,3 +14,7 @@ docs/submission_readiness_qa_report.md,md,created_or_updated,submission readines
 results/tables/submission_readiness_output_manifest.csv,csv,created_or_updated,submission readiness artifact,False,Ready for human review.
 results/logs/submission_readiness_git_status_ignored.txt,txt,created_or_updated,submission readiness artifact,True,Created by final git-status command if absent at manifest generation.
 references.bib,bib,updated,submission readiness artifact,True,Ready for human review.
+CITATION.cff,cff,updated,DOI citation metadata,true,Updated for Zenodo DOI 10.5281/zenodo.20692643.
+.zenodo.json,json,created_or_updated,Zenodo archive metadata,true,Metadata-only release archive descriptor.
+docs/final_doi_metadata_update_work_log.md,md,created_or_updated,DOI metadata work log,true,Documents commands and release checks.
+docs/final_doi_metadata_update_report.md,md,created_or_updated,Final DOI metadata QA report,true,"Documents DOI insertion, safety checks, and release status."

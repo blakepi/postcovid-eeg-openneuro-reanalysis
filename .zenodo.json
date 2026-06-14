@@ -1,0 +1,40 @@
+{
+  "title": "Post-COVID EEG OpenNeuro Reanalysis",
+  "upload_type": "software",
+  "description": "Reviewer-facing reproducible OpenNeuro EEG reanalysis of post-COVID spectral features, including code, configuration files, manuscript drafts, final figures, final tables, tests, and reproducibility documentation. Raw OpenNeuro EEG data are not redistributed.",
+  "creators": [
+    {
+      "name": "Pierpoint, Gregory",
+      "orcid": "0000-0001-8288-8549",
+      "affiliation": "Eastern Virginia Medical School, Macon & Joan Brock Virginia Health Sciences, Old Dominion University"
+    }
+  ],
+  "keywords": [
+    "EEG",
+    "OpenNeuro",
+    "post-COVID",
+    "COVID-19",
+    "spectral analysis",
+    "BIDS",
+    "reproducibility"
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/blakepi/postcovid-eeg-openneuro-reanalysis",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://openneuro.org/datasets/ds007823",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://openneuro.org/datasets/ds007605",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

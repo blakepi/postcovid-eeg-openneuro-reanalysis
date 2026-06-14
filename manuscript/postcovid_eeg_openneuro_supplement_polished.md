@@ -52,6 +52,12 @@ pandoc --version
 
 Pandoc was not available on PATH during this pass, so DOCX/PDF export was not attempted.
 
+## Data and code availability
+
+Code, derived tables, figures, manuscript drafts, and reproducibility materials are publicly available through GitHub and archived on Zenodo at DOI: 10.5281/zenodo.20692643 (https://doi.org/10.5281/zenodo.20692643). Raw EEG data are not redistributed in this repository and are available directly from OpenNeuro under accessions ds007823 and ds007605.
+
+Release citation: Pierpoint G. Post-COVID EEG OpenNeuro Reanalysis. Zenodo. Version 1.0.2. 2026. doi:10.5281/zenodo.20692643
+
 ## Extended limitations
 
 The principal limitations are missing age, limited clinical covariates, eyes-open attrition, no final validated aperiodic/specparam physiological analysis, no ds007605 inference, no cross-dataset convergence, sensor-space-only features, no source localization, no connectivity or microstate analysis, no classifier, possible residual confounding, and a negative conclusion bounded to this exact preprocessing and modeling plan.

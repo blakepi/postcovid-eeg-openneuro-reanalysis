@@ -1,9 +1,22 @@
 cff-version: 1.2.0
-message: "If you use this Phase 0 project scaffold, cite it using the metadata below."
-title: "Post-COVID EEG Reproducibility Across OpenNeuro ds007823 and ds007605"
-version: 0.1.0
-date-released: 2026-06-13
+message: "If you use this repository, please cite the archived Zenodo release."
+title: "Post-COVID EEG OpenNeuro Reanalysis"
+type: software
 authors:
-  - family-names: "Project contributors"
-license: MIT
-
+  - family-names: "Pierpoint"
+    given-names: "Gregory"
+    orcid: "https://orcid.org/0000-0001-8288-8549"
+doi: "10.5281/zenodo.20692643"
+url: "https://github.com/blakepi/postcovid-eeg-openneuro-reanalysis"
+repository-code: "https://github.com/blakepi/postcovid-eeg-openneuro-reanalysis"
+version: "1.0.2"
+date-released: "2026-06-14"
+abstract: "Reviewer-facing reproducible OpenNeuro EEG reanalysis of post-COVID spectral features, including code, configuration files, manuscript drafts, final figures, final tables, tests, and reproducibility documentation. Raw OpenNeuro EEG data are not redistributed."
+keywords:
+  - EEG
+  - OpenNeuro
+  - post-COVID
+  - reproducibility
+  - spectral analysis
+  - BIDS
+license: "MIT"

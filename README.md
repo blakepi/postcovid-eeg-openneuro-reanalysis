@@ -1,6 +1,27 @@
 # Post-COVID EEG Reproducibility Across OpenNeuro ds007823 and ds007605
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20692643.svg)](https://doi.org/10.5281/zenodo.20692643)
+
 This repository is a Phase 0 foundation for a reproducible, metadata-first EEG project evaluating whether planned, interpretable post-COVID EEG signatures can be compared across OpenNeuro `ds007823` and `ds007605`. Phase 0 builds the protocol, configs, metadata access tools, inventory scripts, harmonization scaffolding, tests, and audit documents. It does not preprocess raw EEG, compute subject-level EEG features, perform group comparisons, or report scientific findings.
+
+
+## Release Status
+
+This repository is a reviewer-facing reproducibility release. Scientific analyses and results are unchanged in v1.0.2; this release updates DOI and citation metadata only.
+
+## Citation
+
+Please cite the archived release:
+
+Pierpoint G. Post-COVID EEG OpenNeuro Reanalysis. Zenodo. Version 1.0.2. 2026. doi:10.5281/zenodo.20692643
+
+DOI: https://doi.org/10.5281/zenodo.20692643
+
+## Data and Code Availability
+
+Code, derived tables, figures, manuscript drafts, and reproducibility materials are available in this repository and archived on Zenodo at https://doi.org/10.5281/zenodo.20692643.
+
+Raw EEG data are not redistributed in this repository. Raw data are available directly from OpenNeuro under accessions ds007823 and ds007605.
 
 ## Current Phase
 

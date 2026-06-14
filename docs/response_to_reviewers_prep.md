@@ -70,3 +70,6 @@
 - Manuscript location where addressed: Abstract; Discussion - Limitations
 - Whether further analysis is needed: Requires independent cohorts.
 
+## Release and data availability note
+
+The public reviewer-facing package is archived at DOI `10.5281/zenodo.20692643` (https://doi.org/10.5281/zenodo.20692643). Raw OpenNeuro EEG data are not redistributed; reviewers should retrieve raw data directly from OpenNeuro accessions ds007823 and ds007605.

@@ -118,3 +118,6 @@ Pending final command wrapper.
 - `python -m ruff check .` -> All checks passed!.
 - `git status --ignored > results\logs\submission_readiness_git_status_ignored.txt` -> completed after this log update.
 
+## DOI Metadata Update
+
+The reviewer-facing release is archived on Zenodo at DOI `10.5281/zenodo.20692643` (https://doi.org/10.5281/zenodo.20692643). v1.0.2 is a metadata-only DOI/citation update; scientific analyses, figures, tables, and conclusions are unchanged.

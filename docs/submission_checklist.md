@@ -47,7 +47,7 @@ Target journal: TBD
 - [x] OpenNeuro source datasets cited.
 - [x] Raw EEG redistribution avoided.
 - [x] Repository outputs and scripts described.
-- [ ] Public repository/archival DOI added if required by journal.
+- [x] Public repository/archival DOI added: DOI 10.5281/zenodo.20692643.
 
 ## Ethics/open data
 
@@ -84,3 +84,9 @@ Target journal: TBD
 - [x] Cross-dataset convergence deferred.
 - [x] Sensor-space-only feature set.
 - [x] Residual confounding.
+
+## Release metadata
+
+- [x] Zenodo DOI recorded: `10.5281/zenodo.20692643`.
+- [x] GitHub repository recorded: `https://github.com/blakepi/postcovid-eeg-openneuro-reanalysis`.
+- [x] v1.0.2 marked as metadata-only DOI/citation update.
