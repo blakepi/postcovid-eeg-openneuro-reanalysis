@@ -1,0 +1,23 @@
+# Phase 0 Checklist
+
+- [x] Repository structure exists.
+- [x] `pyproject.toml`, `environment.yml`, `.gitignore`, `CITATION.cff`, `LICENSE`, `Makefile`, and `references.bib` exist.
+- [x] Dataset, preprocessing, features, stats, and paths configs exist.
+- [x] Protocol exists and states the Phase 0 boundary.
+- [x] Literature review scaffold exists with verified citation entries and search log.
+- [x] Methodology review exists.
+- [x] Data dictionary plan exists.
+- [x] Analysis decision log exists.
+- [x] Risk register exists.
+- [x] Phase 0-10 checklists exist.
+- [x] Metadata-only OpenNeuro access helper exists.
+- [x] BIDS inventory script exists.
+- [x] Metadata harmonization script exists.
+- [x] Phase 0 report generation script exists.
+- [x] Unit tests using mock/synthetic data exist.
+- [x] Environment check has been run in the current environment.
+- [x] Missing runtime dependencies are documented in `results/reports/environment_check.md`.
+- [x] Tests pass in the current environment.
+- [x] Ruff passes in the current environment.
+- [x] Metadata download dry-run/manual instructions are documented.
+- [x] Phase 0 completion report has been regenerated after final checks.

@@ -1,0 +1,73 @@
+﻿phase: "4A"
+dataset: "ds007823"
+description: "Full-cohort ds007823 QC and feature-readiness review. No inference."
+
+inputs:
+  semantic_lock: "config/ds007823_semantic_lock.yaml"
+  raw_download_manifest: "results/tables/phase3b_ds007823_full_raw_download_manifest.csv"
+  raw_reading_audit: "results/tables/phase3b_ds007823_full_raw_reading_audit.csv"
+  preprocessing_qc: "results/tables/phase3b_ds007823_full_preprocessing_qc.csv"
+  feature_table: "results/tables/phase3b_ds007823_full_feature_table.csv"
+  participants: "data/metadata/ds007823/participants.tsv"
+  participants_json: "data/metadata/ds007823/participants.json"
+  neurological_assessment: "data/metadata/ds007823/phenotype/neurological_assesment.tsv"
+
+permissions:
+  allow_inferential_statistics: false
+  allow_group_effect_estimation: false
+  allow_feature_group_comparison: false
+  allow_ds007605_processing: false
+  allow_cross_dataset_analysis: false
+  allow_qc_attrition_by_group: true
+  allow_qc_attrition_by_sex: true
+
+qc_review:
+  official_clean_time_metric: "effective_clean_data_seconds"
+  retained_epoch_seconds_audit_metric: "retained_epoch_seconds_naive"
+  primary_amplitude_rejection_uv: 150
+  recovery_policy: "defer"
+  approved_conditions:
+    - "eyes_closed"
+    - "eyes_open"
+  condition_specific_outputs:
+    ambiguous_policy: "exclude_from_condition_specific_outputs"
+  clean_time_invariants:
+    effective_clean_time_lte_condition_duration: true
+    effective_clean_time_lte_raw_duration: true
+    effective_clean_time_nonnegative: true
+  readiness_thresholds:
+    minimum_effective_clean_seconds_primary: 60
+    minimum_effective_clean_seconds_relaxed: 30
+    maximum_rejected_epoch_fraction_primary: 0.50
+    maximum_bad_channel_fraction_primary: 0.30
+
+feature_review:
+  aperiodic_proxy_policy: "readiness_only_not_final_specparam"
+  required_feature_families:
+    - "absolute_log_bandpower"
+    - "relative_bandpower"
+    - "spectral_ratio"
+    - "individual_alpha_frequency"
+  proxy_feature_families:
+    - "aperiodic_proxy"
+  required_regions:
+    - "global"
+    - "frontal"
+    - "central"
+    - "temporal"
+    - "parietal"
+    - "occipital"
+    - "posterior"
+
+outputs:
+  completion_report: "docs/phase_4a_ds007823_qc_feature_readiness_completion_report.md"
+  human_review_packet: "docs/phase_4a_ds007823_human_review_packet.md"
+  modeling_readiness_recommendation: "docs/phase_4b_or_phase5_ds007823_modeling_readiness_recommendation.md"
+  qc_summary_table: "results/tables/phase4a_ds007823_qc_summary.csv"
+  condition_attrition_table: "results/tables/phase4a_ds007823_condition_attrition.csv"
+  subject_condition_readiness_table: "results/tables/phase4a_ds007823_subject_condition_readiness.csv"
+  feature_inventory_table: "results/tables/phase4a_ds007823_feature_inventory.csv"
+  feature_missingness_table: "results/tables/phase4a_ds007823_feature_missingness.csv"
+  feature_readiness_table: "results/tables/phase4a_ds007823_feature_readiness.csv"
+  analytic_readiness_table: "results/tables/phase4a_ds007823_analytic_readiness_table.csv"
+  modeling_readiness_matrix: "results/tables/phase4b_or_phase5_ds007823_modeling_readiness_matrix.csv"

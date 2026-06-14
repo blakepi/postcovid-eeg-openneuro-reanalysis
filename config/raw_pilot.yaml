@@ -1,0 +1,97 @@
+phase: 2
+description: "Small raw-data pilot for read/segmentation/channel/QC feasibility only."
+
+raw_pilot_root: "data/raw_pilot"
+interim_pilot_root: "data/interim/pilot"
+processed_pilot_root: "data/processed/pilot"
+reports_root: "results/reports"
+tables_root: "results/tables"
+figures_root: "results/figures/pilot"
+
+download_safety:
+  max_subjects_per_dataset: 8
+  preferred_subjects_per_dataset: 4
+  max_total_raw_pilot_size_gb: 10
+  require_subject_targeting: true
+  forbid_full_dataset_download: true
+  stop_if_download_tool_cannot_target_subjects: true
+  verify_raw_files_ignored_by_git: true
+
+dataset_pilot_selection:
+  ds007823:
+    preferred_total_subjects: 4
+    max_total_subjects: 8
+    balance_by_column: "group_original"
+    required_metadata_columns:
+      - "subject_id"
+      - "group_original"
+    preferred_conditions:
+      - "eyes_closed"
+      - "eyes_open"
+    notes:
+      - "Use group_original for balancing only; do not interpret clinical meaning unless human-review overrides define it."
+
+  ds007605:
+    preferred_total_subjects: 4
+    max_total_subjects: 8
+    balance_by_column: "group_original"
+    required_metadata_columns:
+      - "subject_id"
+      - "group_original"
+    preferred_task: "pvt"
+    preferred_behavior_column: "pvt_reaction_time"
+    notes:
+      - "Use group_original for balancing only; do not interpret withPCS/withoutPCS semantics unless human-review overrides define them."
+      - "Resting-state was unsupported from current metadata; focus on PVT feasibility and candidate baseline/inter-trial windows."
+
+raw_reading:
+  use_mne_bids_first: true
+  fallback_to_mne_reader_by_extension: true
+  preload: false
+  allow_preload_for_small_files: true
+
+pilot_preprocessing:
+  eeg_only: true
+  resample_hz: 200
+  bandpass_hz:
+    low: 0.5
+    high: 45.0
+  notch_if_line_frequency_in_band: true
+  reference: "common_average"
+  epoch_length_sec: 4.0
+  epoch_overlap: 0.5
+  max_bad_channel_fraction: 0.30
+  min_clean_data_sec_smoke_test: 30
+  min_clean_data_sec_preferred: 60
+  amplitude_rejection_uv:
+    eeg: 150
+
+features_smoke_test:
+  compute_psd: true
+  compute_bandpowers: true
+  compute_relative_bandpowers: true
+  compute_slowness_index: true
+  compute_theta_alpha_ratio: true
+  compute_theta_beta_ratio: true
+  compute_individual_alpha_frequency_if_possible: true
+  compute_aperiodic_if_package_available: true
+  no_group_statistics: true
+
+frequency_bands:
+  delta: [1.0, 4.0]
+  theta: [4.0, 8.0]
+  alpha: [8.0, 13.0]
+  low_beta: [13.0, 20.0]
+  high_beta: [20.0, 30.0]
+  beta: [13.0, 30.0]
+
+outputs:
+  pilot_subjects: "results/tables/phase2_pilot_subjects.csv"
+  raw_download_manifest: "results/tables/phase2_raw_download_manifest.csv"
+  raw_reading_audit: "results/tables/phase2_raw_reading_audit.csv"
+  channel_mapping_audit: "results/tables/phase2_channel_mapping_audit.csv"
+  event_condition_audit: "results/tables/phase2_event_condition_audit.csv"
+  pilot_qc_metrics: "results/tables/phase2_pilot_qc_metrics.csv"
+  feature_smoke_test: "results/tables/phase2_feature_smoke_test.csv"
+  human_review_packet: "docs/phase_2_human_review_packet.md"
+  completion_report: "docs/phase_2_completion_report.md"

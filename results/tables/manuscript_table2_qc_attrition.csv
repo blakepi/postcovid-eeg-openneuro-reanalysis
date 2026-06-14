@@ -1,0 +1,14 @@
+condition,qc_status,subject_condition_rows
+eyes_closed,insufficient_condition_duration,10
+eyes_closed,missing_approved_label,1
+eyes_closed,pass,148
+eyes_closed,preprocessing_failed,1
+eyes_closed,too_many_bad_channels,1
+eyes_closed,too_many_rejected_epochs,8
+eyes_open,insufficient_clean_data,78
+eyes_open,insufficient_condition_duration,10
+eyes_open,missing_approved_label,2
+eyes_open,pass,46
+eyes_open,preprocessing_failed,1
+eyes_open,too_many_bad_channels,1
+eyes_open,too_many_rejected_epochs,31

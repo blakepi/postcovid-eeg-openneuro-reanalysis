@@ -1,0 +1,57 @@
+task: "submission_readiness_pass"
+analysis_status: "one_shot_complete"
+allow_new_scientific_analysis: false
+allow_regenerate_existing_figures: true
+allow_regenerate_existing_tables: true
+allow_docx_export_if_available: true
+allow_pdf_export_if_available: true
+
+scientific_claim_policy:
+  central_claim: "cautious_negative_primary_ds007823_result"
+  positive_claim_requires_fdr: true
+  nominal_only_language: "exploratory_only"
+  biomarker_claims_allowed: false
+  diagnostic_claims_allowed: false
+  causal_claims_allowed: false
+  cross_dataset_replication_claims_allowed: false
+
+conditions:
+  eyes_closed:
+    role: "primary"
+  eyes_open:
+    role: "secondary_exploratory"
+  recovery:
+    role: "deferred"
+
+datasets:
+  ds007823:
+    role: "primary_inferential_dataset"
+  ds007605:
+    role: "deferred_feasibility_dataset"
+  cross_dataset:
+    role: "deferred"
+
+manuscript_inputs:
+  main: "manuscript/postcovid_eeg_openneuro_manuscript.md"
+  supplement: "manuscript/postcovid_eeg_openneuro_supplement.md"
+  asset_index: "manuscript/manuscript_asset_index.md"
+  completion_report: "docs/one_shot_analysis_to_manuscript_completion_report.md"
+
+required_figures:
+  - "results/figures/manuscript/fig1_study_flow.png"
+  - "results/figures/manuscript/fig2_qc_attrition.png"
+  - "results/figures/manuscript/fig3_primary_eyes_closed_effects_forest.png"
+  - "results/figures/manuscript/fig4_feature_family_summary.png"
+  - "results/figures/manuscript/fig5_sensitivity_or_diagnostics_summary.png"
+
+outputs:
+  polished_main: "manuscript/postcovid_eeg_openneuro_manuscript_polished.md"
+  polished_supplement: "manuscript/postcovid_eeg_openneuro_supplement_polished.md"
+  qa_report: "docs/submission_readiness_qa_report.md"
+  numeric_claim_audit: "results/tables/submission_numeric_claim_audit.csv"
+  figure_table_callout_audit: "results/tables/submission_figure_table_callout_audit.csv"
+  citation_audit: "results/tables/submission_citation_audit.csv"
+  internal_reviewer_critique: "docs/internal_reviewer_critique.md"
+  submission_checklist: "docs/submission_checklist.md"
+  response_to_reviewers_prep: "docs/response_to_reviewers_prep.md"
+  final_output_manifest: "results/tables/submission_readiness_output_manifest.csv"

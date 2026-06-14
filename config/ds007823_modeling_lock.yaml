@@ -1,0 +1,140 @@
+phase: "5A"
+dataset: "ds007823"
+status: "human_modeling_approved"
+created_by: "Codex Phase 4B"
+created_date: "2026-06-14"
+reviewed_by: "GBP"
+review_date: "2026-06-14"
+source_semantic_lock_hash: "3e4de9849490d17a"
+review_notes:
+  - "Human reviewer completed in-depth review of Phase 3A, Phase 3B, Phase 4A, and Phase 4B outputs."
+  - "Group semantics approved from participants metadata: group maps Covid to participants diagnosed with COVID-19 and Control to healthy participants."
+  - "Eyes-closed and eyes-open are approved for Phase 5A modeling, with eyes-open treated as secondary/exploratory due to lower retention/readiness."
+  - "Recovery remains deferred."
+  - "Aperiodic proxy outputs remain proxy/readiness-only and are not approved for final modeling."
+  - "Symptom/severity and neurological-assessment variables are not approved as Phase 5A primary covariates; they may be prepared for later review."
+
+permissions:
+  build_model_ready_tables: true
+  build_design_matrices_without_outcomes: true
+  run_inferential_statistics: true
+  compute_group_effect_sizes: true
+  compute_p_values: true
+  compute_confidence_intervals: true
+  compute_fdr_q_values: true
+  run_model_diagnostics: true
+  make_qc_safe_figures: true
+  run_classifiers: false
+  process_ds007605: false
+  run_cross_dataset_convergence: false
+  analyze_recovery: false
+  model_aperiodic_proxy: false
+
+approval:
+  modeling_approval: true
+  inference_permission: true
+  p_values_permission: true
+  effect_sizes_permission: true
+  confidence_intervals_permission: true
+  fdr_correction_permission: true
+  diagnostics_permission: true
+  figures_permission: true
+  ds007823_permission: true
+  ds007605_permission: false
+  cross_dataset_permission: false
+  eyes_closed_modeling_permission: true
+  eyes_open_modeling_permission: true
+  recovery_modeling_permission: false
+  primary_group_comparison_permission: true
+  symptom_covariate_modeling_permission: false
+  severity_covariate_modeling_permission: false
+  neurological_phenotype_modeling_permission: false
+  classifier_permission: false
+  aperiodic_proxy_modeling_permission: false
+
+approved_dataset: "ds007823"
+
+approved_conditions:
+  eyes_closed:
+    approved: true
+    role: "primary"
+    notes:
+      - "Preferred first-pass condition because Phase 4A/4B showed substantially better readiness than eyes open."
+  eyes_open:
+    approved: true
+    role: "secondary_exploratory"
+    notes:
+      - "Approved for separate modeling only; do not pool with eyes closed."
+      - "Report attrition and limited sample clearly."
+  recovery:
+    approved: false
+    role: "deferred"
+
+approved_group_mapping:
+  source_column: "group"
+  label_mapping:
+    Control: "control"
+    Covid: "covid"
+  predictor_name: "group_harmonized"
+  approved_for:
+    - "Phase 5A group-association models"
+    - "QC-adjusted statistical models"
+
+approved_covariates:
+  required:
+    - "sex"
+  technical_qc_candidates:
+    - "effective_clean_data_seconds"
+    - "rejected_epoch_fraction"
+    - "bad_channel_fraction"
+    - "n_eeg_channels"
+  unavailable:
+    - "age"
+  not_approved_for_phase5a_primary_models:
+    - "COVID_symptoms"
+    - "COVID_severity"
+    - "Days_in_hospital"
+    - "neurological_assessment_features"
+
+approved_feature_scope:
+  primary_families:
+    - "frontal_central_theta"
+    - "slowing_index"
+    - "posterior_alpha"
+    - "individual_alpha_frequency"
+  secondary_families:
+    - "classical_bandpower"
+    - "spectral_ratios"
+  excluded_or_deferred:
+    - "aperiodic_exponent_proxy"
+    - "aperiodic_proxy"
+    - "recovery_features"
+    - "classifier_features"
+
+approved_analysis_scope:
+  dataset: "ds007823"
+  primary_condition_candidate: "eyes_closed"
+  secondary_condition_candidate: "eyes_open"
+  excluded_conditions:
+    - "recovery"
+  recovery: "deferred"
+  symptom_severity_modeling: "deferred"
+  aperiodic_proxy_modeling: "forbidden"
+  exclude_aperiodic_proxy: true
+
+modeling_rules:
+  use_only_readiness_approved_subject_condition_rows: true
+  use_effective_clean_data_seconds_as_official_clean_time: true
+  retain_naive_epoch_seconds_only_for_audit: true
+  do_not_pool_eyes_closed_and_eyes_open: true
+  model_eyes_closed_primary: true
+  model_eyes_open_secondary_exploratory: true
+  perform_design_matrix_checks_before_models: true
+  drop_or_simplify_collinear_covariates_before_modeling: true
+  apply_fdr_within_predefined_feature_families: true
+  report_unadjusted_and_fdr_adjusted_outputs: true
+  report_model_failures_and_skips: true
+  no_classifiers: true
+  no_source_localization: true
+  no_cross_dataset_claims: true
+  no_biomarker_language: true

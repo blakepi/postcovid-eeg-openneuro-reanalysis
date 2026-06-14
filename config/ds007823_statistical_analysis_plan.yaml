@@ -1,0 +1,133 @@
+﻿dataset: "ds007823"
+phase: "4B"
+status: "human_modeling_approved_for_phase5a"
+
+analysis_principles:
+  no_outcome_based_selection: true
+  no_inference_in_phase4b: true
+  no_p_values_in_phase4b: true
+  no_group_effect_sizes_in_phase4b: true
+  no_ds007605: true
+  no_cross_dataset: true
+
+inputs:
+  semantic_lock: "config/ds007823_semantic_lock.yaml"
+  modeling_lock: "config/ds007823_modeling_lock.yaml"
+  phase4a_subject_condition_readiness: "results/tables/phase4a_ds007823_subject_condition_readiness.csv"
+  phase4a_analytic_readiness: "results/tables/phase4a_ds007823_analytic_readiness_table.csv"
+  phase3b_feature_table: "results/tables/phase3b_ds007823_full_feature_table.csv"
+  phase3b_preprocessing_qc: "results/tables/phase3b_ds007823_full_preprocessing_qc.csv"
+  participants: "data/metadata/ds007823/participants.tsv"
+
+conditions:
+  primary_candidate:
+    name: "eyes_closed"
+    rationale: "Highest technical readiness and strongest retention from Phase 4A."
+    minimum_model_ready_subject_condition_rows: 100
+    status: "approved_phase5a_primary"
+  secondary_candidate:
+    name: "eyes_open"
+    rationale: "Lower technical retention; likely secondary/exploratory or QC-only."
+    minimum_model_ready_subject_condition_rows: 40
+    status: "approved_phase5a_secondary_exploratory"
+  excluded:
+    - name: "recovery"
+      rationale: "Deferred by semantic lock and inconsistent support."
+
+primary_feature_families:
+  - family: "frontal_central_theta"
+    allowed_feature_names:
+      - "relative_theta_power"
+      - "log_theta_power"
+    allowed_regions:
+      - "frontal"
+      - "central"
+    status: "approved_phase5a_primary_family"
+  - family: "slowing_index"
+    allowed_feature_names:
+      - "slowing_index"
+    allowed_regions:
+      - "global"
+      - "frontal"
+      - "central"
+    status: "approved_phase5a_primary_family"
+  - family: "posterior_alpha"
+    allowed_feature_names:
+      - "relative_alpha_power"
+      - "log_alpha_power"
+    allowed_regions:
+      - "posterior"
+      - "occipital"
+      - "parietal"
+    status: "approved_phase5a_primary_family"
+  - family: "individual_alpha_frequency"
+    allowed_feature_names:
+      - "individual_alpha_frequency"
+    allowed_regions:
+      - "posterior"
+      - "occipital"
+      - "parietal"
+      - "global"
+    status: "approved_phase5a_primary_family"
+
+secondary_feature_families:
+  - family: "secondary_bandpower_and_beta"
+    allowed_feature_name_patterns:
+      - "log_"
+      - "relative_beta_power"
+      - "relative_low_beta_power"
+      - "relative_high_beta_power"
+    status: "approved_phase5a_secondary_exploratory_family"
+
+excluded_feature_families:
+  - family: "aperiodic_proxy"
+    feature_names:
+      - "aperiodic_exponent_proxy"
+    rationale: "Phase 4A marks as proxy/readiness-only; not final specparam modeling."
+    status: "exclude_from_phase5_unless_recomputed_with_final_method"
+
+covariates:
+  required_if_available:
+    - "sex"
+  unavailable_or_unverified:
+    - "age"
+  qc_sensitivity_covariates:
+    - "effective_clean_data_seconds"
+    - "rejected_epoch_fraction"
+    - "bad_channel_fraction"
+    - "n_eeg_channels"
+
+model_tiers:
+  model_0_descriptive_design_only:
+    formula_template: "{feature} ~ group_harmonized"
+    predictors:
+      - "group_harmonized"
+    phase4b_action: "design_matrix_only"
+  model_1_sex_adjusted:
+    formula_template: "{feature} ~ group_harmonized + sex"
+    predictors:
+      - "group_harmonized"
+      - "sex"
+    phase4b_action: "design_matrix_only"
+  model_2_qc_sensitivity:
+    formula_template: "{feature} ~ group_harmonized + sex + effective_clean_data_seconds + rejected_epoch_fraction + bad_channel_fraction"
+    predictors:
+      - "group_harmonized"
+      - "sex"
+      - "effective_clean_data_seconds"
+      - "rejected_epoch_fraction"
+      - "bad_channel_fraction"
+    optional_predictors:
+      - "n_eeg_channels"
+    phase4b_action: "design_matrix_only"
+
+multiple_testing_plan:
+  status: "approved_phase5a"
+  correction: "FDR"
+  correction_scope: "within_feature_family"
+
+phase5_requires:
+  - "Human approval of this statistical plan is encoded in config/ds007823_modeling_lock.yaml."
+  - "Modeling lock set to human_modeling_approved."
+  - "Inference permission explicitly true."
+  - "Final model-ready tables frozen and hashed."

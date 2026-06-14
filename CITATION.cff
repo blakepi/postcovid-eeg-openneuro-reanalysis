@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this Phase 0 project scaffold, cite it using the metadata below."
+title: "Post-COVID EEG Reproducibility Across OpenNeuro ds007823 and ds007605"
+version: 0.1.0
+date-released: 2026-06-13
+authors:
+  - family-names: "Project contributors"
+license: MIT
+

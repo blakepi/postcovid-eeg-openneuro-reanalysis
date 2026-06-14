@@ -1,0 +1,119 @@
+﻿phase: "3B"
+dataset: "ds007823"
+status: "human_approved"
+approved_by: "GBP/human reviewer"
+approval_date: "2026-06-13"
+reviewed_by: "GBP/human reviewer"
+review_date: "2026-06-13"
+source_documents:
+  - "docs/phase_3a_ds007823_human_review_packet.md"
+  - "results/tables/phase3a_ds007823_condition_segmentation_audit.csv"
+  - "data/metadata/ds007823/participants.tsv"
+  - "data/metadata/ds007823/participants.json"
+review_notes:
+  - "Group semantics reviewed against participants.tsv/participants.json."
+  - "Condition labels approved for eyes_closed and eyes_open only."
+  - "Recovery remains deferred."
+  - "Inferential statistics remain disallowed for Phase 3B."
+  - "Symptom/severity modeling remains disallowed for Phase 3B."
+  - "External co-review concurred that full ds007823 preprocessing/feature extraction may proceed under these constraints."
+
+approval:
+  group_mapping_approved: true
+  condition_mapping_approved: true
+  recovery_approved: false
+  symptom_covariates_approved_for_modeling: false
+  severity_covariates_approved_for_modeling: false
+  full_raw_download_permission: true
+  full_preprocessing_permission: true
+  full_feature_extraction_permission: true
+  inferential_statistics_permission: false
+  ds007605_processing_permission: false
+  cross_dataset_convergence_permission: false
+
+participant_semantics:
+  group_source_column: "group"
+  group_label_mapping:
+    Control: "control"
+    Covid: "covid"
+  sex_source_column: "sex"
+  age_source_column: null
+  symptom_columns:
+    COVID_symptoms: "carry_forward_metadata_only"
+    COVID_severity: "carry_forward_metadata_only"
+    Days_in_hospital: "carry_forward_metadata_only"
+    Total_neurological_symptoms_count: "future_model_readiness_only"
+  notes:
+    - "Group labels are approved for technical inventory, QC attrition, and feature-table metadata only in Phase 3B."
+    - "Age is unavailable in ds007823 metadata based on Phase 1."
+    - "Do not use symptom or severity covariates for modeling in Phase 3B."
+
+group_semantics:
+  source_column: "group"
+  label_mapping:
+    Control: "control"
+    Covid: "covid"
+  approved_for:
+    - "technical cohort inventory"
+    - "technical cohort balancing"
+    - "QC attrition audit"
+    - "feature table metadata"
+    - "later statistical modeling only after future approval"
+  notes:
+    - "Do not use group mapping for inferential statistics in Phase 3B."
+
+condition_semantics:
+  event_source: "events_or_raw_annotations"
+  eyes_closed:
+    approved: true
+    approved_labels:
+      - "eyes_closed"
+    approved_event_labels:
+      - "eyes_closed"
+    ambiguous_policy: "exclude_from_condition_specific_outputs"
+    include_partly_supported: false
+    minimum_condition_duration_sec: 120
+  eyes_open:
+    approved: true
+    approved_labels:
+      - "eyes_open"
+    approved_event_labels:
+      - "eyes_open"
+    ambiguous_policy: "exclude_from_condition_specific_outputs"
+    include_partly_supported: false
+    minimum_condition_duration_sec: 60
+  recovery:
+    approved: false
+    approved_labels: []
+    approved_event_labels: []
+    policy: "defer"
+    use_in_phase3b: false
+  notes:
+    - "Eyes-closed and eyes-open exact labels are approved for condition-specific Phase 3B extraction."
+    - "Recovery, photic_stimulation, discontinuity, and LLAMANDO are not analysis conditions in Phase 3B."
+
+preprocessing_policy:
+  amplitude_rejection_uv: 150
+  threshold_policy: "Use 150 uV primary threshold from Phase 3A unless a future human-approved protocol amendment changes it."
+  clean_seconds_metric: "effective_clean_data_seconds"
+  allow_overlapping_epochs: true
+  require_effective_clean_seconds: true
+
+qc_policy:
+  primary_amplitude_rejection_uv: 150
+  official_clean_time_metric: "effective_clean_data_seconds"
+  retain_naive_epoch_seconds_for_audit: true
+  threshold_selected_without_group_effects: true
+  forbid_threshold_selection_using_group_effects: true
+
+phase3b_permissions:
+  allow_full_ds007823_raw_download: true
+  allow_full_ds007823_preprocessing: true
+  allow_full_ds007823_feature_extraction: true
+  allow_group_stratified_qc_only: true
+  allow_inferential_statistics: false
+  allow_ds007605_processing: false
+  allow_cross_dataset_convergence: false
+  allow_recovery_feature_extraction: false
+  allow_symptom_covariate_modeling: false
+  allow_severity_covariate_modeling: false

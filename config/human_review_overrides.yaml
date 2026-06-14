@@ -1,0 +1,35 @@
+description: >
+  Human-reviewed semantic overrides for group labels, phenotype columns,
+  condition mappings, and PVT interpretation. Phase 2 may proceed with
+  technical raw-pilot validation without these overrides, but no clinical
+  interpretation should be made until relevant entries are reviewed.
+
+status: "pending_human_review"
+
+ds007823:
+  group_source_column: null
+  group_label_mapping: {}
+  covid_status_mapping: {}
+  symptom_columns_reviewed: false
+  severity_columns_reviewed: false
+  eyes_closed_event_labels: []
+  eyes_open_event_labels: []
+  notes:
+    - "Do not infer clinical meaning from group labels until reviewed."
+
+ds007605:
+  group_source_column: null
+  group_label_mapping: {}
+  cognitive_symptom_mapping: {}
+  pvt_reaction_time_column_reviewed: false
+  pvt_event_labels_reviewed: false
+  resting_state_confirmed_absent_or_present: null
+  notes:
+    - "Do not interpret withPCS/withoutPCS or similar labels until reviewed."
+
+cross_dataset:
+  approved_common_channel_set: []
+  approved_region_mapping: {}
+  condition_comparability_reviewed: false
+  notes:
+    - "Common-channel and condition comparability must be reviewed before full cross-dataset analysis."

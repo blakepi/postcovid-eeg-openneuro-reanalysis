@@ -1,0 +1,89 @@
+phase: "5B"
+dataset: "ds007823"
+description: "Statistical diagnostics, robustness, and interpretation-readiness audit after Phase 5A."
+
+permissions:
+  allow_inferential_review_of_existing_phase5a_outputs: true
+  allow_new_sensitivity_models: true
+  allow_new_primary_model_universe: false
+  allow_ds007605: false
+  allow_cross_dataset: false
+  allow_recovery: false
+  allow_classifiers: false
+  allow_aperiodic_proxy_final_modeling: false
+  allow_manuscript_claims: false
+
+conditions:
+  eyes_closed:
+    role: "primary"
+    allowed: true
+  eyes_open:
+    role: "secondary_exploratory"
+    allowed: true
+  recovery:
+    role: "deferred"
+    allowed: false
+
+inputs:
+  phase5a_results: "results/tables/phase5a_ds007823_fdr_results.csv"
+  phase5a_diagnostics: "results/tables/phase5a_ds007823_model_diagnostics.csv"
+  phase5a_analysis_dataset: "results/tables/phase5a_ds007823_analysis_dataset_long.csv"
+  phase4a_readiness: "results/tables/phase4a_ds007823_analytic_readiness_table.csv"
+  preprocessing_qc: "results/tables/phase3b_ds007823_full_preprocessing_qc.csv"
+  subject_condition_readiness: "results/tables/phase4a_ds007823_subject_condition_readiness.csv"
+  modeling_lock: "config/ds007823_modeling_lock.yaml"
+  phase5a_config: "config/ds007823_phase5a_inference.yaml"
+
+diagnostic_flags:
+  high_condition_number_threshold: 1000
+  high_standardized_residual_threshold: 3
+  high_cooks_distance_threshold: 1
+  moderate_cooks_distance_rule: "4_over_n"
+  min_condition_subjects_primary: 100
+  min_condition_subjects_secondary: 40
+  min_group_subjects_primary: 40
+  min_group_subjects_secondary: 15
+
+robustness_checks:
+  run_qc_adjusted_vs_minimal_comparison: true
+  run_sex_adjusted_vs_unadjusted_comparison: true
+  run_high_influence_exclusion_sensitivity: true
+  run_min_clean_time_sensitivity: true
+  run_eyes_closed_only_primary_summary: true
+  run_eyes_open_exploratory_summary: true
+  run_feature_family_level_summary: true
+  run_region_level_multiplicity_summary: true
+
+sensitivity_rules:
+  influence_exclusion:
+    enabled: true
+    rule: "exclude observations with Cook's distance > 4/n for a given model, rerun only as sensitivity"
+    do_not_use_to_replace_primary: true
+  min_effective_clean_seconds:
+    enabled: true
+    thresholds_sec: [30, 60, 120]
+    do_not_select_based_on_pvalues: true
+  diagnostics_exclusion:
+    enabled: true
+    rule: "flag but do not automatically delete models unless model fitting is invalid"
+  eyes_open_handling:
+    role: "exploratory_due_to_lower_n_and_higher_attrition"
+
+multiple_testing:
+  preserve_phase5a_fdr: true
+  summarize_nominal_only_as_review_flags: true
+  do_not_reinterpret_nominal_as_positive: true
+
+outputs:
+  input_validation: "results/tables/phase5b_ds007823_input_validation.csv"
+  diagnostic_summary: "results/tables/phase5b_ds007823_diagnostic_summary.csv"
+  result_review_table: "results/tables/phase5b_ds007823_result_review_table.csv"
+  sensitivity_results: "results/tables/phase5b_ds007823_sensitivity_results.csv"
+  sensitivity_feasibility: "results/tables/phase5b_ds007823_sensitivity_feasibility.csv"
+  robustness_classification: "results/tables/phase5b_ds007823_robustness_classification.csv"
+  model_family_summary: "results/tables/phase5b_ds007823_model_family_summary.csv"
+  interpretation_readiness: "results/tables/phase5b_ds007823_interpretation_readiness.csv"
+  completion_report: "docs/phase_5b_ds007823_statistical_review_completion_report.md"
+  human_review_packet: "docs/phase_5b_ds007823_human_statistical_review_packet.md"
+  phase6_recommendation: "docs/phase_6_ds007823_interpretation_or_revision_recommendation.md"
+  work_log: "docs/phase_5b_work_log.md"

@@ -1,0 +1,39 @@
+model_tiers:
+  model_a_minimal:
+    covariates:
+      - "age"
+      - "sex"
+  model_b_qc_adjusted:
+    covariates:
+      - "age"
+      - "sex"
+      - "clean_data_seconds"
+      - "bad_channel_fraction"
+      - "rejected_epoch_fraction"
+  model_c_clinical_adjusted:
+    covariates:
+      - "age"
+      - "sex"
+      - "clean_data_seconds"
+      - "bad_channel_fraction"
+      - "rejected_epoch_fraction"
+      - "sleep_quality_if_available"
+      - "anxiety_depression_if_available"
+      - "fatigue_if_available"
+
+multiple_testing:
+  correction: "FDR"
+  correction_scope: "within_feature_family"
+
+effect_sizes:
+  group_effect: "Hedges_g"
+  continuous_effect: "standardized_beta_and_partial_r"
+
+primary_inference_style:
+  - "within_dataset_effects_first"
+  - "cross_dataset_convergence_second"
+  - "avoid_raw_pooling_as_primary_analysis"
+
+phase_0_boundary:
+  run_real_models_in_phase_0: false
+

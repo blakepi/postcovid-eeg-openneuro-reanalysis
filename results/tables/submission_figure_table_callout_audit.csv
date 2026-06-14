@@ -1,0 +1,11 @@
+item_type,item_label,path,file_exists,called_out_in_polished_package,caption_or_note,status,notes
+figure,Figure 1,results/figures/manuscript/fig1_study_flow.png,True,True,Study flow and analysis scope,verified,Captions/callouts are descriptive and cautious; actual one-shot table filenames are used.
+figure,Figure 2,results/figures/manuscript/fig2_qc_attrition.png,True,True,QC attrition by condition,verified,Captions/callouts are descriptive and cautious; actual one-shot table filenames are used.
+figure,Figure 3,results/figures/manuscript/fig3_primary_eyes_closed_effects_forest.png,True,True,Primary eyes-closed model estimates with confidence intervals,verified,Captions/callouts are descriptive and cautious; actual one-shot table filenames are used.
+figure,Figure 4,results/figures/manuscript/fig4_feature_family_summary.png,True,True,Feature-family summary of nominal and FDR-corrected results,verified,Captions/callouts are descriptive and cautious; actual one-shot table filenames are used.
+figure,Figure 5,results/figures/manuscript/fig5_sensitivity_or_diagnostics_summary.png,True,True,Model diagnostics and sensitivity overview,verified,Captions/callouts are descriptive and cautious; actual one-shot table filenames are used.
+table,Table 1,results/tables/manuscript_table1_dataset_and_cohort_summary.csv,True,True,Dataset and cohort summary,verified,Captions/callouts are descriptive and cautious; actual one-shot table filenames are used.
+table,Table 2,results/tables/manuscript_table2_qc_attrition.csv,True,True,QC attrition,verified,Captions/callouts are descriptive and cautious; actual one-shot table filenames are used.
+table,Table 3,results/tables/manuscript_table3_primary_model_results.csv,True,True,Primary model results,verified,Captions/callouts are descriptive and cautious; actual one-shot table filenames are used.
+table,Table 4,results/tables/manuscript_table4_sensitivity_and_diagnostics.csv,True,True,Sensitivity and diagnostics,verified,Captions/callouts are descriptive and cautious; actual one-shot table filenames are used.
+table,Table 5,results/tables/manuscript_table5_secondary_exploratory_results.csv,True,True,Secondary exploratory results,verified,Captions/callouts are descriptive and cautious; actual one-shot table filenames are used.

@@ -1,0 +1,69 @@
+ds007823:
+  accession: "ds007823"
+  nickname: "covid_survivors_close_contacts"
+  openneuro_url: "https://openneuro.org/datasets/ds007823"
+  expected_modalities:
+    - "eeg"
+  expected_design_notes:
+    - "COVID-19 survivors and close contacts / healthy subjects"
+    - "Resting EEG expected; eyes-closed and eyes-open segments may be available"
+  expected_primary_role: "group_comparison_anchor"
+  local_metadata_dir: "data/metadata/ds007823"
+  local_raw_dir: "data/raw/ds007823"
+  snapshot: null
+  verified: false
+  notes:
+    - "All expected fields must be verified against local metadata before analysis."
+
+ds007605:
+  accession: "ds007605"
+  nickname: "epoc_post_covid"
+  openneuro_url: "https://openneuro.org/datasets/ds007605"
+  expected_modalities:
+    - "eeg"
+  expected_design_notes:
+    - "Post-COVID EEG dataset"
+    - "PVT task and cognitive/fatigue/sleep/anxiety/depression variables may be available"
+    - "Resting-state availability must be verified from BIDS inventory"
+  expected_primary_role: "symptom_vigilance_anchor"
+  local_metadata_dir: "data/metadata/ds007605"
+  local_raw_dir: "data/raw/ds007605"
+  snapshot: null
+  verified: false
+  notes:
+    - "Do not assume resting-state files exist until BIDS inventory confirms them."
+
+metadata_access:
+  default_mode: "metadata_only"
+  dry_run_recommended_for_make_phase0: true
+  allow_metadata_patterns:
+    - "dataset_description.json"
+    - "README"
+    - "README.*"
+    - "CHANGES"
+    - "CHANGES.*"
+    - "participants.tsv"
+    - "participants.json"
+    - "phenotype/**"
+    - "sub-*/ses-*/*scans.tsv"
+    - "sub-*/*scans.tsv"
+    - "sub-*/eeg/*_channels.tsv"
+    - "sub-*/ses-*/eeg/*_channels.tsv"
+    - "sub-*/eeg/*_events.tsv"
+    - "sub-*/ses-*/eeg/*_events.tsv"
+    - "sub-*/eeg/*_eeg.json"
+    - "sub-*/ses-*/eeg/*_eeg.json"
+    - "sub-*/eeg/*_electrodes.tsv"
+    - "sub-*/ses-*/eeg/*_electrodes.tsv"
+    - "sub-*/eeg/*_coordsystem.json"
+    - "sub-*/ses-*/eeg/*_coordsystem.json"
+  disallow_raw_eeg_extensions:
+    - ".edf"
+    - ".bdf"
+    - ".set"
+    - ".fdt"
+    - ".vhdr"
+    - ".vmrk"
+    - ".eeg"
+    - ".fif"
+

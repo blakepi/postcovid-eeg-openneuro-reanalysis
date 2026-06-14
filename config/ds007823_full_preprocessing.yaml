@@ -1,0 +1,120 @@
+﻿phase: "3B"
+dataset: "ds007823"
+description: "Full-cohort ds007823 preprocessing and feature generation after semantic lock."
+
+paths:
+  raw_root: "data/raw/ds007823"
+  raw_pilot_root: "data/raw_pilot/ds007823"
+  interim_root: "data/interim/ds007823_phase3b"
+  processed_root: "data/processed/ds007823_phase3b"
+  tables_root: "results/tables"
+  figures_root: "results/figures/phase3b_ds007823"
+  reports_root: "results/reports"
+  logs_root: "results/logs"
+
+download_safety:
+  dataset: "ds007823"
+  forbid_other_datasets: true
+  max_expected_subjects: 169
+  allow_existing_pilot_reuse: true
+  require_subject_targeting_or_dataset_confirmation: true
+  max_total_raw_size_gb: 5
+  verify_no_ds007605_new_files: true
+  verify_raw_files_ignored_by_git: true
+
+raw_reading:
+  use_mne_bids_first: true
+  fallback_to_mne_reader_by_extension: true
+  preload: false
+  allow_preload_for_processing: true
+
+conditions:
+  primary:
+    - "eyes_closed"
+    - "eyes_open"
+  deferred:
+    - "recovery"
+
+preprocessing:
+  eeg_only: true
+  resample_hz: 200
+  bandpass_hz:
+    low: 0.5
+    high: 45.0
+  reference: "common_average"
+  epoch_length_sec: 4.0
+  epoch_overlap: 0.5
+  amplitude_rejection_uv:
+    eeg: 150
+  flat_channel_std_uv_threshold: 0.5
+  high_amplitude_channel_uv_threshold: 500
+  min_effective_clean_data_sec_primary: 60
+  min_effective_clean_data_sec_preferred: 120
+  max_bad_channel_fraction: 0.30
+  max_rejected_epoch_fraction: 0.50
+  detect_flat_channels: true
+  detect_high_amplitude_channels: true
+  interpolate_bad_channels: false
+  use_ica: false
+  use_autoreject: false
+  source_localization: false
+
+clean_seconds:
+  primary_metric: "effective_clean_data_seconds"
+  also_report_naive_epoch_seconds: true
+  fail_if_effective_exceeds_condition_duration: true
+  tolerance_sec: 1.0
+
+features:
+  compute_psd: true
+  psd_method: "welch"
+  fmin: 1.0
+  fmax: 40.0
+  compute_absolute_bandpower: true
+  compute_relative_bandpower: true
+  compute_spectral_ratios: true
+  compute_individual_alpha_frequency: true
+  compute_aperiodic_specparam_if_available: true
+  compute_aperiodic_proxy_fallback: true
+  no_group_statistics: true
+
+frequency_bands:
+  delta: [1.0, 4.0]
+  theta: [4.0, 8.0]
+  alpha: [8.0, 13.0]
+  low_beta: [13.0, 20.0]
+  high_beta: [20.0, 30.0]
+  beta: [13.0, 30.0]
+
+regions:
+  frontal: ["Fp1", "Fp2", "F3", "F4", "F7", "F8", "Fz"]
+  central: ["C3", "C4", "Cz"]
+  temporal: ["T7", "T8", "P7", "P8", "T3", "T4", "T5", "T6"]
+  parietal: ["P3", "P4", "Pz"]
+  occipital: ["O1", "O2", "Oz"]
+  posterior: ["P3", "P4", "Pz", "O1", "O2", "Oz"]
+  global: "all_eeg"
+
+outputs:
+  full_subject_manifest: "results/tables/phase3b_ds007823_subject_manifest.csv"
+  full_download_plan: "results/tables/phase3b_ds007823_full_download_plan.csv"
+  full_raw_download_manifest: "results/tables/phase3b_ds007823_full_raw_download_manifest.csv"
+  raw_download_manifest: "results/tables/phase3b_ds007823_full_raw_download_manifest.csv"
+  full_raw_reading_audit: "results/tables/phase3b_ds007823_full_raw_reading_audit.csv"
+  full_channel_audit: "results/tables/phase3b_ds007823_full_channel_audit.csv"
+  full_event_label_audit: "results/tables/phase3b_ds007823_full_event_label_audit.csv"
+  raw_reading_audit: "results/tables/phase3b_ds007823_full_raw_reading_audit.csv"
+  condition_segmentation_audit: "results/tables/phase3b_ds007823_full_event_label_audit.csv"
+  full_preprocessing_qc: "results/tables/phase3b_ds007823_full_preprocessing_qc.csv"
+  full_condition_inclusion: "results/tables/phase3b_ds007823_full_condition_inclusion.csv"
+  full_clean_time_audit: "results/tables/phase3b_ds007823_full_clean_time_audit.csv"
+  preprocessing_qc: "results/tables/phase3b_ds007823_full_preprocessing_qc.csv"
+  full_feature_table_csv: "results/tables/phase3b_ds007823_full_feature_table.csv"
+  full_feature_missingness: "results/tables/phase3b_ds007823_full_feature_missingness.csv"
+  full_feature_readiness: "results/tables/phase3b_ds007823_full_feature_readiness.csv"
+  feature_table_csv: "results/tables/phase3b_ds007823_full_feature_table.csv"
+  feature_table_parquet: "data/processed/ds007823_phase3b/phase3b_ds007823_full_feature_table.parquet"
+  subject_condition_summary: "results/tables/phase3b_ds007823_subject_condition_summary.csv"
+  qc_attrition_audit: "results/tables/phase3b_ds007823_qc_attrition_audit.csv"
+  phase4_readiness_matrix: "results/tables/phase4_ds007823_qc_review_readiness_matrix.csv"
+  completion_report: "docs/phase_3b_ds007823_postapproval_completion_report.md"

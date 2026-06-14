@@ -1,0 +1,36 @@
+# These are candidate common-channel groups. The actual intersection must be
+# computed from dataset channel files and logged. Do not assume all channels exist.
+
+frequency_bands:
+  delta: [1.0, 4.0]
+  theta: [4.0, 8.0]
+  alpha: [8.0, 13.0]
+  low_beta: [13.0, 20.0]
+  high_beta: [20.0, 30.0]
+  beta: [13.0, 30.0]
+
+primary_feature_families:
+  - "frontal_central_theta"
+  - "slowing_index"
+  - "posterior_alpha_power"
+  - "individual_alpha_frequency"
+  - "aperiodic_exponent"
+  - "pvt_vigilance_coupling_ds007605_only"
+
+secondary_feature_families:
+  - "connectivity_dwpli_or_imaginary_coherence"
+  - "entropy_hjorth"
+  - "microstates_optional"
+
+candidate_common_channels:
+  frontal: ["Fp1", "Fp2", "F3", "F4", "F7", "F8", "Fz"]
+  central: ["C3", "C4", "Cz"]
+  temporal: ["T7", "T8", "P7", "P8"]
+  parietal: ["P3", "P4", "Pz"]
+  occipital: ["O1", "O2", "Oz"]
+  posterior: ["P3", "P4", "Pz", "O1", "O2", "Oz"]
+
+feature_status:
+  all_features: "planned_candidate_definitions_only"
+  raw_eeg_required_before_real_features: true
+

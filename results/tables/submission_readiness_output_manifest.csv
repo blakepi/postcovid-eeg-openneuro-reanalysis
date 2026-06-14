@@ -1,0 +1,16 @@
+path,file_type,created_or_updated,purpose,ready_for_review,notes
+scripts/57_submission_readiness_package.py,py,created_or_updated,submission readiness artifact,True,Ready for human review.
+config/submission_readiness.yaml,yaml,created_or_updated,submission readiness artifact,True,Ready for human review.
+manuscript/postcovid_eeg_openneuro_manuscript_polished.md,md,created_or_updated,submission readiness artifact,True,Ready for human review.
+manuscript/postcovid_eeg_openneuro_supplement_polished.md,md,created_or_updated,submission readiness artifact,True,Ready for human review.
+results/tables/submission_numeric_claim_audit.csv,csv,created_or_updated,submission readiness artifact,True,Ready for human review.
+results/tables/submission_figure_table_callout_audit.csv,csv,created_or_updated,submission readiness artifact,True,Ready for human review.
+results/tables/submission_citation_audit.csv,csv,created_or_updated,submission readiness artifact,True,Ready for human review.
+docs/internal_reviewer_critique.md,md,created_or_updated,submission readiness artifact,True,Ready for human review.
+docs/submission_checklist.md,md,created_or_updated,submission readiness artifact,True,Ready for human review.
+docs/response_to_reviewers_prep.md,md,created_or_updated,submission readiness artifact,True,Ready for human review.
+docs/submission_readiness_work_log.md,md,created_or_updated,submission readiness artifact,True,Ready for human review.
+docs/submission_readiness_qa_report.md,md,created_or_updated,submission readiness artifact,True,Ready for human review.
+results/tables/submission_readiness_output_manifest.csv,csv,created_or_updated,submission readiness artifact,False,Ready for human review.
+results/logs/submission_readiness_git_status_ignored.txt,txt,created_or_updated,submission readiness artifact,True,Created by final git-status command if absent at manifest generation.
+references.bib,bib,updated,submission readiness artifact,True,Ready for human review.

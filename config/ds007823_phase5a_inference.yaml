@@ -1,0 +1,182 @@
+phase: "5A"
+dataset: "ds007823"
+description: "Human-approved ds007823-only post-approval first-pass inference. Lock validation is mandatory before every downstream command."
+
+safety:
+  require_semantic_lock_human_approved: true
+  require_modeling_lock_human_approved: true
+  require_inference_permission: true
+  forbid_ds007605: true
+  forbid_cross_dataset: true
+  forbid_classifiers: true
+  forbid_recovery: true
+  forbid_aperiodic_proxy_modeling: true
+  forbid_threshold_changes_based_on_results: true
+  forbid_biomarker_language: true
+
+inputs:
+  semantic_lock: "config/ds007823_semantic_lock.yaml"
+  modeling_lock: "config/ds007823_modeling_lock.yaml"
+  statistical_plan: "config/ds007823_statistical_analysis_plan.yaml"
+  phase4b_candidate_features: "results/tables/phase4b_ds007823_model_candidate_features_long.csv"
+  phase4a_subject_condition_readiness: "results/tables/phase4a_ds007823_subject_condition_readiness.csv"
+  phase3b_preprocessing_qc: "results/tables/phase3b_ds007823_full_preprocessing_qc.csv"
+  harmonized_metadata: "results/tables/ds007823_harmonized_metadata_preliminary.csv"
+
+allowed_conditions:
+  eyes_closed:
+    role: "primary"
+    allow_models: true
+  eyes_open:
+    role: "secondary_exploratory"
+    allow_models: true
+  recovery:
+    role: "deferred"
+    allow_models: false
+
+modeling_scope:
+  allow_inference: true
+  allow_p_values: true
+  allow_effect_sizes: true
+  allow_confidence_intervals: true
+  allow_fdr: true
+  allow_classifiers: false
+  allow_cross_dataset: false
+  allow_ds007605: false
+  allow_aperiodic_proxy_modeling: false
+  allow_recovery: false
+
+predictor:
+  name: "group_harmonized"
+  reference: "control"
+  contrast: "covid_vs_control"
+
+covariates:
+  base:
+    - "sex"
+  qc_candidates:
+    - "effective_clean_data_seconds"
+    - "rejected_epoch_fraction"
+    - "bad_channel_fraction"
+    - "n_eeg_channels"
+  unavailable:
+    - "age"
+  deferred:
+    - "COVID_symptoms"
+    - "COVID_severity"
+    - "Days_in_hospital"
+    - "neurological_assessment_features"
+
+features:
+  include_statuses:
+    - "computed"
+  exclude_feature_name_patterns:
+    - "aperiodic"
+    - "proxy"
+    - "epochs_available"
+  primary_families:
+    - "frontal_central_theta"
+    - "slowing_index"
+    - "posterior_alpha"
+    - "individual_alpha_frequency"
+  secondary_families:
+    - "classical_bandpower"
+    - "spectral_ratios"
+  primary_rules:
+    frontal_central_theta:
+      feature_names:
+        - "relative_theta_power"
+        - "log_theta_power"
+      regions:
+        - "frontal"
+        - "central"
+    slowing_index:
+      feature_names:
+        - "slowing_index"
+      regions:
+        - "global"
+        - "frontal"
+        - "central"
+    posterior_alpha:
+      feature_names:
+        - "relative_alpha_power"
+        - "log_alpha_power"
+      regions:
+        - "posterior"
+        - "occipital"
+        - "parietal"
+    individual_alpha_frequency:
+      feature_names:
+        - "individual_alpha_frequency"
+      regions:
+        - "posterior"
+        - "occipital"
+        - "parietal"
+        - "global"
+  secondary_rules:
+    classical_bandpower:
+      feature_families:
+        - "absolute_log_bandpower"
+        - "relative_bandpower"
+    spectral_ratios:
+      feature_families:
+        - "spectral_ratio"
+
+models:
+  robust_standard_errors: "HC3"
+  fdr_scope: "within_condition_feature_family_model_tier"
+  minimum_n_per_group:
+    eyes_closed: 20
+    eyes_open: 15
+  minimum_total_n:
+    eyes_closed: 40
+    eyes_open: 30
+  tiers:
+    model_1_unadjusted_group:
+      covariates: []
+    model_2_sex_adjusted:
+      covariates:
+        - "sex"
+    model_3_qc_adjusted:
+      covariates:
+        - "sex"
+        - "effective_clean_data_seconds"
+        - "rejected_epoch_fraction"
+        - "bad_channel_fraction"
+
+statistics:
+  primary_estimator: "ols_hc3"
+  categorical_reference:
+    group_harmonized: "control"
+    sex: "F"
+  multiple_testing:
+    method: "fdr_bh"
+    scope: "within_condition_feature_family_model_tier"
+  effect_sizes:
+    group_effect: "hedges_g_raw_group_difference"
+  confidence_interval: 0.95
+
+outputs:
+  lock_validation: "results/tables/phase5a_ds007823_modeling_lock_validation.csv"
+  analysis_dataset_long: "results/tables/phase5a_ds007823_analysis_dataset_long.csv"
+  analysis_dataset_wide: "results/tables/phase5a_ds007823_analysis_dataset_wide.csv"
+  dataset_construction_audit: "results/tables/phase5a_ds007823_dataset_construction_audit.csv"
+  design_matrix_audit: "results/tables/phase5a_ds007823_design_matrix_audit.csv"
+  model_plan: "results/tables/phase5a_ds007823_model_plan.csv"
+  model_skip_reasons: "results/tables/phase5a_ds007823_model_skip_reasons.csv"
+  model_results: "results/tables/phase5a_ds007823_model_results.csv"
+  effect_sizes: "results/tables/phase5a_ds007823_effect_sizes.csv"
+  fdr_results: "results/tables/phase5a_ds007823_fdr_results.csv"
+  model_diagnostics: "results/tables/phase5a_ds007823_model_diagnostics.csv"
+  model_failures: "results/tables/phase5a_ds007823_model_failures.csv"
+  sensitivity_summary: "results/tables/phase5a_ds007823_sensitivity_summary.csv"
+  condition_comparison_summary: "results/tables/phase5a_ds007823_condition_comparison_summary.csv"
+  qc_covariate_impact: "results/tables/phase5a_ds007823_qc_covariate_impact.csv"
+  completion_report: "docs/phase_5a_ds007823_postapproval_completion_report.md"
+  results_review_packet: "docs/phase_5a_ds007823_results_review_packet.md"
+  next_phase_recommendation: "docs/phase_5b_or_phase6_recommendation.md"
+  modeling_report: "results/reports/phase5a_ds007823_modeling_report.md"
+  diagnostics_report: "results/reports/phase5a_ds007823_diagnostics_report.md"
+  blocked_report: "docs/phase_5a_ds007823_blocked_report.md"
+  figure_dir: "results/figures/phase5a"
+  work_log: "docs/phase_5a_postapproval_work_log.md"

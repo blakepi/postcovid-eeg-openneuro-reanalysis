@@ -1,0 +1,132 @@
+phase: "3A"
+description: "Expanded ds007823 raw-data pilot for condition segmentation, preprocessing calibration, QC, and feature-extraction readiness. No inference."
+
+dataset: "ds007823"
+raw_pilot_root: "data/raw_pilot/ds007823"
+raw_pilot_parent_root: "data/raw_pilot"
+interim_root: "data/interim/phase3a/ds007823"
+processed_root: "data/processed/phase3a/ds007823"
+figures_root: "results/figures/phase3a/ds007823"
+tables_root: "results/tables"
+reports_root: "results/reports"
+logs_root: "results/logs"
+
+selection:
+  preferred_total_subjects: 32
+  maximum_total_subjects: 48
+  balance_by_column: "group_original"
+  secondary_balance_columns:
+    - "sex"
+  required_columns:
+    - "subject_id"
+    - "group_original"
+  prefer_existing_phase2_subjects: true
+  include_phase2_subjects: true
+  exclude_subjects: []
+  random_seed: 20260723
+  group_labels_are_semantic: false
+  notes:
+    - "group_original is used only for sampling balance and QC attrition audit. Do not interpret clinically unless human-reviewed semantics are accepted."
+
+raw_download_safety:
+  max_total_phase3a_raw_size_gb: 8
+  require_subject_targeting: true
+  forbid_full_dataset_download: true
+  stop_if_download_tool_cannot_target_subjects: true
+  verify_raw_files_ignored_by_git: true
+  forbid_new_ds007605_downloads: true
+  dry_run_required_before_execute: true
+
+conditions:
+  primary_conditions:
+    - "eyes_closed"
+    - "eyes_open"
+  secondary_conditions:
+    - "recovery"
+  require_condition_support_for_primary: true
+  recovery_policy: "defer_unless_consistent"
+  min_condition_duration_sec:
+    eyes_closed: 120
+    eyes_open: 60
+    recovery: 60
+
+preprocessing:
+  eeg_only: true
+  expected_sfreq_hz: 200
+  resample_hz: 200
+  bandpass_hz:
+    low: 0.5
+    high: 45.0
+  notch_if_needed: false
+  reference: "common_average"
+  epoch_length_sec: 4.0
+  epoch_overlap: 0.5
+  amplitude_rejection_uv_primary: 150
+  amplitude_rejection_uv_sensitivity:
+    - 100
+    - 150
+    - 200
+    - 300
+  flat_channel_std_uv_threshold: 0.5
+  high_amplitude_channel_uv_threshold: 500
+  max_bad_channel_fraction: 0.30
+  min_clean_data_sec_primary:
+    eyes_closed: 120
+    eyes_open: 60
+  min_clean_data_sec_secondary: 60
+  max_rejected_epoch_fraction_primary: 0.50
+  max_rejected_epoch_fraction_warn: 0.30
+  save_preprocessed_raw: false
+  save_epochs: false
+
+features:
+  compute_psd: true
+  psd_method: "welch"
+  fmin: 1.0
+  fmax: 40.0
+  compute_absolute_log_bandpower: true
+  compute_relative_bandpower: true
+  compute_slowness_index: true
+  compute_theta_alpha_ratio: true
+  compute_theta_beta_ratio: true
+  compute_posterior_alpha: true
+  compute_individual_alpha_frequency: true
+  compute_aperiodic_if_available: true
+  no_group_statistics: true
+
+frequency_bands:
+  delta: [1.0, 4.0]
+  theta: [4.0, 8.0]
+  alpha: [8.0, 13.0]
+  low_beta: [13.0, 20.0]
+  high_beta: [20.0, 30.0]
+  beta: [13.0, 30.0]
+
+candidate_regions:
+  frontal: ["Fp1", "Fp2", "F3", "F4", "F7", "F8", "Fz"]
+  central: ["C3", "C4", "Cz"]
+  temporal: ["T7", "T8", "P7", "P8", "T3", "T4", "T5", "T6"]
+  parietal: ["P3", "P4", "Pz"]
+  occipital: ["O1", "O2", "Oz"]
+  posterior: ["P3", "P4", "Pz", "O1", "O2", "Oz"]
+
+qc_bias_audit:
+  audit_by_group_original: true
+  audit_by_sex: true
+  biological_interpretation_forbidden: true
+  outputs_are_technical_only: true
+
+outputs:
+  selected_subjects: "results/tables/phase3a_ds007823_selected_subjects.csv"
+  download_manifest: "results/tables/phase3a_ds007823_raw_download_manifest.csv"
+  raw_reading_audit: "results/tables/phase3a_ds007823_raw_reading_audit.csv"
+  condition_audit: "results/tables/phase3a_ds007823_condition_segmentation_audit.csv"
+  preprocessing_qc: "results/tables/phase3a_ds007823_preprocessing_qc.csv"
+  threshold_sensitivity: "results/tables/phase3a_ds007823_threshold_sensitivity.csv"
+  feature_table: "results/tables/phase3a_ds007823_feature_table.csv"
+  feature_missingness: "results/tables/phase3a_ds007823_feature_missingness.csv"
+  qc_bias_audit: "results/tables/phase3a_ds007823_qc_bias_audit.csv"
+  readiness_matrix: "results/tables/phase3b_ds007823_readiness_matrix.csv"
+  human_review_packet: "docs/phase_3a_ds007823_human_review_packet.md"
+  completion_report: "docs/phase_3a_completion_report.md"
+  phase3b_recommendation: "docs/phase_3b_ds007823_readiness_recommendation.md"

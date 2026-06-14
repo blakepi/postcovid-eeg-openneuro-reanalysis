@@ -1,0 +1,29 @@
+primary_pipeline:
+  description: "Conservative harmonized EEG preprocessing pipeline planned for later phases."
+  status: "planned_unverified"
+  resample_hz: 200
+  bandpass_hz:
+    low: 0.5
+    high: 45.0
+  epoch_length_sec: 4.0
+  epoch_overlap: 0.5
+  reference: "common_average"
+  min_clean_data_sec_primary: 120
+  min_clean_data_sec_secondary: 60
+  max_bad_channel_fraction: 0.30
+  max_rejected_epoch_fraction: 0.50
+  line_noise_strategy: "avoid_primary_by_lowpass_45hz; inspect separately"
+  artifact_strategy_primary:
+    - "automatic bad-channel detection"
+    - "fixed-length epoch rejection"
+    - "QC covariate extraction"
+  artifact_strategy_sensitivity:
+    - "ICA if sufficient channels"
+    - "autoreject if feasible"
+    - "mne-icalabel if feasible"
+
+phase_0_boundary:
+  run_raw_preprocessing_in_phase_0: false
+  compute_subject_level_features_in_phase_0: false
+  create_group_comparisons_in_phase_0: false
+

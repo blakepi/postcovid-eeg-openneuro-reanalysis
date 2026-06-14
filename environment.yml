@@ -1,0 +1,30 @@
+name: postcovid-eeg-reproducibility
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - ipykernel
+  - joblib
+  - jupyter
+  - matplotlib
+  - mne
+  - mne-bids
+  - numpy
+  - pandas
+  - pip
+  - pybids
+  - pytest
+  - pyyaml
+  - ruff
+  - scipy
+  - statsmodels
+  - tqdm
+  - pip:
+      - openneuro-py
+      - autoreject
+      - fooof
+      - mne-connectivity
+      - mne-icalabel
+      - pycrostates
+      - specparam
+

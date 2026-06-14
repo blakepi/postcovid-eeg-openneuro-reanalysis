@@ -1,0 +1,19 @@
+claim_id,manuscript_section,claim_text,number_or_fact,source_file,source_column_or_location,verified_value,status,notes
+N001,Methods/Results,ds007823 dataset/local audit included 169 raw EDF files,169 raw EDF files,docs/one_shot_input_artifact_summary.md; OpenNeuro ds007823 page,dataset/input audit,169,verified,Dataset landing page reports 169 EEG recordings; local one-shot audit reported raw EDF handling.
+N002,Methods/Results,169/169 ds007823 recordings loaded,169/169 loaded,docs/one_shot_input_artifact_summary.md,raw-load audit,169/169,verified,Retained as pipeline audit claim.
+N003,Results,Eyes-closed N = 148,N=148,results/tables/one_shot_ds007823_reduced_model_fdr_results.csv,n_total,148,verified,Computed from primary group-plus-sex rows.
+N004,Results,Eyes-closed group counts = 72 control / 76 COVID,72/76,results/tables/one_shot_ds007823_reduced_model_fdr_results.csv,n_control/n_covid,72/76,verified,Computed from primary group-plus-sex rows.
+N005,Results,Eyes-open N = 46,N=46,results/tables/one_shot_ds007823_reduced_model_fdr_results.csv,n_total,46,verified,Computed from secondary group-plus-sex rows.
+N006,Results,Eyes-open group counts = 24 control / 22 COVID,24/22,results/tables/one_shot_ds007823_reduced_model_fdr_results.csv,n_control/n_covid,24/22,verified,Computed from secondary group-plus-sex rows.
+N007,Methods/Results,Selected model is feature_value ~ group_harmonized + sex,model formula,results/tables/one_shot_ds007823_final_model_recommendation.csv,formula,feature_value ~ group_harmonized + sex,verified,Polished manuscript preserves final selected model.
+N008,Results,Primary eyes-closed models = 108,108 models,results/tables/one_shot_ds007823_reduced_model_fdr_results.csv,condition/model_tier row count,108,verified,Final group-plus-sex primary tier.
+N009,Results,Eyes-closed nominal/FDR = 0/0,"0 nominal, 0 FDR",results/tables/one_shot_ds007823_reduced_model_fdr_results.csv,p_value/q_value,0/0,verified,No nominal or FDR-supported primary rows.
+N010,Results,Minimum eyes-closed p/q = 0.0965 / 0.6423,min p/q,results/tables/one_shot_ds007823_reduced_model_fdr_results.csv,p_value/q_value,0.0965/0.6423,verified,Rounded in polished manuscript.
+N011,Results,Eyes-open models = 108,108 models,results/tables/one_shot_ds007823_reduced_model_fdr_results.csv,condition/model_tier row count,108,verified,Secondary exploratory tier.
+N012,Results,Eyes-open nominal/FDR = 2/0,"2 nominal, 0 FDR",results/tables/one_shot_ds007823_reduced_model_fdr_results.csv,p_value/q_value,2/0,verified,Nominal-only and exploratory.
+N013,Results,Minimum eyes-open p/q = 0.0247 / 0.6332,min p/q,results/tables/one_shot_ds007823_reduced_model_fdr_results.csv,p_value/q_value,0.0247/0.6332,verified,Rounded in polished manuscript.
+N014,Results,Total reduced-model fits = 1296,1296 fits,results/tables/one_shot_ds007823_reduced_model_fdr_results.csv,row count,1296,verified,All reduced-model tiers.
+N015,Results,Total reduced-model nominal/FDR = 13/0,"13 nominal, 0 FDR",results/tables/one_shot_ds007823_reduced_model_fdr_results.csv,p_value/q_value,13/0,verified,All reduced-model tiers.
+N016,Results,ds007605 rescue loaded subjects = 0,0 loaded subjects,results/tables/one_shot_ds007605_rescue_decision.csv,raw_load_success evidence,0,verified,Deferred feasibility result.
+N017,Results,ds007605 amplitude checks failed for 4 pilot files,4 failed,results/tables/one_shot_ds007605_amplitude_unit_audit.csv,status,4,verified,Failure count from status column.
+N018,Results/Discussion,Cross-dataset convergence deferred,deferred,results/tables/one_shot_cross_dataset_status.csv,status,deferred,verified,No raw pooling or replication claim.

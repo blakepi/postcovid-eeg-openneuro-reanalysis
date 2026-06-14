@@ -1,0 +1,89 @@
+run_name: "one_shot_analysis_to_manuscript"
+dataset_scope:
+  primary_dataset: "ds007823"
+  attempt_secondary_dataset_rescue: true
+  secondary_dataset: "ds007605"
+  allow_cross_dataset_only_if_feasible: true
+
+autonomy:
+  continue_without_human_checkpoints: true
+  stop_only_on_hard_blockers: true
+  document_autonomous_decisions: true
+
+permissions:
+  allow_ds007823_final_model_review: true
+  allow_ds007823_reduced_model_rerun: true
+  allow_ds007823_manuscript_interpretation: true
+  allow_ds007605_bounded_rescue: true
+  allow_ds007605_full_processing_if_rescue_passes: true
+  allow_cross_dataset_convergence_if_comparable: true
+  allow_classifiers: false
+  allow_source_localization: false
+  allow_microstates: false
+  allow_connectivity: false
+  allow_recovery_default: false
+  allow_biomarker_claims: false
+
+ds007823:
+  primary_condition: "eyes_closed"
+  secondary_condition: "eyes_open"
+  deferred_condition: "recovery"
+  preferred_primary_model: "group_plus_sex"
+  qc_models_as_sensitivity: true
+  age_available: false
+  group_column: "group_harmonized"
+  sex_column: "sex"
+  approved_group_levels:
+    control: "control"
+    covid: "covid"
+  interpretation_policy:
+    eyes_closed: "primary"
+    eyes_open: "secondary_exploratory"
+    nominal_only: "hypothesis_generating_only"
+    fdr_required_for_positive_claim: true
+
+ds007605:
+  mode: "bounded_rescue_then_optional_analysis"
+  max_rescue_time_policy: "reasonable_effort_do_not_derail_ds007823_manuscript"
+  raw_context: "pvt"
+  no_resting_state_assumed: true
+  required_for_full_analysis:
+    - "raw_load_success"
+    - "unit_amplitude_sanity"
+    - "epoch_retention_above_minimum"
+    - "condition_or_pvt_window_defensible"
+    - "group_or_symptom_semantics_defensible"
+  if_rescue_fails: "defer_and_document"
+
+model_selection_policy:
+  selection_basis_allowed:
+    - "diagnostic_stability"
+    - "condition_number"
+    - "VIF"
+    - "rank"
+    - "influence"
+    - "sample_size"
+    - "preapproved_interpretability"
+  selection_basis_forbidden:
+    - "p_value"
+    - "q_value"
+    - "effect_size_magnitude"
+    - "desired_direction"
+    - "creation_or_removal_of_significance"
+
+manuscript:
+  target_style: "open-science clinical neurophysiology / reproducible neuroimaging"
+  generate_main_manuscript: true
+  generate_supplement: true
+  generate_figures: true
+  generate_tables: true
+  generate_limitations: true
+  generate_cover_letter_stub: false
+  citation_policy: "verified_only"
+
+outputs:
+  work_log: "docs/one_shot_analysis_work_log.md"
+  input_audit: "results/tables/one_shot_input_artifact_audit.csv"
+  input_summary: "docs/one_shot_input_artifact_summary.md"
+  final_manifest: "results/tables/one_shot_final_output_manifest.csv"
+  completion_report: "docs/one_shot_analysis_to_manuscript_completion_report.md"
